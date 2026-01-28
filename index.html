@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My K-Name Generator | Discover Your Korean Name</title>
+    <meta name="description"
+        content="Find your perfect Korean name with our AI-inspired K-Name Generator. Discover names favored by K-Pop idols and their beautiful meanings.">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&family=Noto+Sans+KR:wght@300;500;700;900&display=swap"
+        rel="stylesheet">
+    <style>
+        /* 
+         * My K-Name Generator Styles
+         * Aesthetic: Modern K-Pop, High Contrast, Clean, Y2K Vibes
+         */
+
+        :root {
+            /* Light Theme: NewJeans/High-Teen Vibe (White, Blue, Pink) */
+            --bg-light: #ffffff;
+            --text-light: #111111;
+            --primary-light: #2563eb;
+            /* Electric Blue */
+            --secondary-light: #ec4899;
+            /* Hot Pink */
+            --accent-light: #8b5cf6;
+            /* Violet */
+            --card-bg-light: #f8fafc;
+            --border-light: #e2e8f0;
+
+            /* Dark Theme: Blackpink/Aespa Vibe (Black, Silver, Neon) */
+            --bg-dark: #000000;
+            --text-dark: #ffffff;
+            --primary-dark: #ff007f;
+            /* Neon Pink */
+            --secondary-dark: #00f2ea;
+            /* Cyan */
+            --accent-dark: #7d2ae8;
+            /* Purple */
+            --card-bg-dark: #121212;
+            --border-dark: #333333;
+
+            /* Common Defaults */
+            --bg: var(--bg-dark);
+            --text: var(--text-dark);
+            --primary: var(--primary-dark);
+            --secondary: var(--secondary-dark);
+            --accent: var(--accent-dark);
+            --card-bg: var(--card-bg-dark);
+            --border: var(--border-dark);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        [data-theme="light"] {
+            --bg: var(--bg-light);
+            --text: var(--text-light);
+            --primary: var(--primary-light);
+            --secondary: var(--secondary-light);
+            --accent: var(--accent-light);
+            --card-bg: var(--card-bg-light);
+            --border: var(--border-light);
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        body {
+            font-family: 'Outfit', 'Noto Sans KR', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Header & Toggle */
+        header {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 600px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.4rem;
+            letter-spacing: -0.5px;
+            color: var(--primary);
+            /* Solid accent color */
+            text-transform: uppercase;
+        }
+
+        .theme-toggle {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Main Container */
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Cards - Clean & Modern */
+        .glass-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 40px 30px;
+            width: 100%;
+            box-shadow: none;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+            line-height: 1.1;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.6;
+            margin-bottom: 40px;
+            font-weight: 400;
+        }
+
+        /* Form Elements */
+        .input-group {
+            margin-bottom: 24px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.8;
+            margin-left: 0;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text);
+            font-size: 1rem;
+            font-family: inherit;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(255, 0, 127, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 18px;
+            border-radius: 8px;
+            border: none;
+            background: var(--primary);
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s;
+        }
+
+        [data-theme="light"] .btn-primary {
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        /* Loading Screen */
+        .loading-screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid var(--border);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s ease-in-out infinite;
+            margin-bottom: 30px;
+        }
+
+        @keyframes spin {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .loading-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        /* Result Screen */
+        .result-screen {
+            display: none;
+            text-align: center;
+        }
+
+        .k-name {
+            font-size: 3.8rem;
+            font-weight: 900;
+            margin: 20px 0;
+            color: var(--primary);
+            background: none;
+            -webkit-text-fill-color: initial;
+            word-break: keep-all;
+            letter-spacing: -2px;
+        }
+
+        .romanization {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+        }
+
+        .meaning-box {
+            background: var(--bg);
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border);
+            border-left: 5px solid var(--primary);
+        }
+
+        .meaning-title {
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            opacity: 0.5;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .meaning-text {
+            font-size: 1.2rem;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .btn-secondary {
+            flex: 1;
+            padding: 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text);
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--text);
+            background: var(--bg);
+        }
+
+        /* Ad Placeholder */
+        .ad-placeholder {
+            width: 100%;
+            height: 100px;
+            background: var(--border);
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+            font-size: 0.7rem;
+            border-radius: 4px;
+            opacity: 0.3;
+            text-transform: uppercase;
+        }
+
+        /* Validations & Error */
+        .error-msg {
+            color: #ef4444;
+            font-size: 0.8rem;
+            margin-top: 8px;
+            display: none;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        /* 
+         * MAGAZINE STYLE SECTION (REDESIGN)
+         * Target: 10s-30s Females, Trendy, Blog-like
+         */
+
+        .magazine-section {
+            max-width: 900px;
+            margin: 80px auto 40px;
+            padding: 0 20px;
+        }
+
+        .magazine-header {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .magazine-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            position: relative;
+            display: inline-block;
+            z-index: 1;
+        }
+
+        .magazine-title::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: -10px;
+            width: calc(100% + 20px);
+            height: 15px;
+            background: var(--secondary);
+            opacity: 0.3;
+            z-index: -1;
+            transform: rotate(-2deg);
+        }
+
+        .magazine-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            background: var(--bg);
+            width: 70px;
+            height: 70px;
+            line-height: 70px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+        }
+
+        .feature-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            color: var(--primary);
+        }
+
+        .feature-text {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            opacity: 0.7;
+        }
+
+        /* Legal Pills */
+        .legal-nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .legal-pill {
+            padding: 10px 20px;
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            opacity: 0.7;
+            transition: all 0.2s;
+            background: transparent;
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--text);
+            display: inline-block;
+        }
+
+        .legal-pill:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            opacity: 1;
+            background: var(--card-bg);
+        }
+
+        @media (max-width: 400px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .glass-card {
+                padding: 30px 20px;
+            }
+
+            .k-name {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">MY K-NAME</div>
+        <button id="themeToggle" class="theme-toggle">Light Mode</button>
+    </header>
+
+    <main>
+        <!-- INPUT SCREEN -->
+        <div id="inputScreen" class="glass-card">
+            <h1>YOUR<br>K-AURA</h1>
+            <p class="subtitle">Discover your identity in the K-Pop universe.</p>
+
+            <form id="nameForm">
+                <div class="input-group">
+                    <label for="nameInput">Name</label>
+                    <input type="text" id="nameInput" placeholder="Enter your name" required>
+                    <div class="error-msg">Please enter your name.</div>
+                </div>
+
+                <div class="input-group">
+                    <label for="genderSelect">Vibe / Gender</label>
+                    <select id="genderSelect">
+                        <option value="F">Female / Feminine</option>
+                        <option value="M">Male / Masculine</option>
+                        <option value="N">Neutral / Surprise Me</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="monthSelect">Birth Month</label>
+                    <select id="monthSelect">
+                        <option value="1">January</option>
+                        <option value="2">February</option>
+                        <option value="3">March</option>
+                        <option value="4">April</option>
+                        <option value="5">May</option>
+                        <option value="6">June</option>
+                        <option value="7">July</option>
+                        <option value="8">August</option>
+                        <option value="9">September</option>
+                        <option value="10">October</option>
+                        <option value="11">November</option>
+                        <option value="12">December</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-primary">Generate Name</button>
+            </form>
+        </div>
+
+        <!-- LOADING SCREEN -->
+        <div id="loadingScreen" class="glass-card loading-screen">
+            <div class="spinner"></div>
+            <div class="loading-text">ANALYZING...</div>
+            <p style="margin-top:15px; opacity:0.5; font-size:0.9rem; text-transform: uppercase; letter-spacing: 1px;">
+                Matching Vibe</p>
+        </div>
+
+        <!-- RESULT SCREEN -->
+        <div id="resultScreen" class="glass-card result-screen">
+            <div class="ad-placeholder">Ad Space</div>
+
+            <p
+                style="text-transform: uppercase; font-size: 0.75rem; letter-spacing: 2px; opacity: 0.5; font-weight: 700;">
+                Your Identity</p>
+            <div class="k-name" id="resultName">???</div>
+            <div class="romanization" id="resultRoman">???</div>
+
+            <div class="meaning-box">
+                <span class="meaning-title">Concept & Meaning</span>
+                <span class="meaning-text" id="resultMeaning">...</span>
+            </div>
+
+            <div class="btn-group">
+                <button id="copyBtn" class="btn-secondary">COPY</button>
+                <button id="shareBtn" class="btn-secondary">SHARE</button>
+            </div>
+
+            <button id="retryBtn" class="btn-primary"
+                style="margin-top: 15px; background: transparent; border: 1px solid var(--text); color: var(--text);">TRY
+                AGAIN</button>
+
+            <div class="ad-placeholder">Ad Space</div>
+        </div>
+    </main>
+
+    <!-- INFO & SEO SECTION (Redesigned) -->
+    <section class="magazine-section">
+        <div class="magazine-header">
+            <h2 class="magazine-title">The K-Name Story</h2>
+        </div>
+
+        <div class="magazine-grid">
+            <div class="feature-card">
+                <div class="feature-icon">✨</div>
+                <h3 class="feature-title">Your Destiny</h3>
+                <p class="feature-text">
+                    In Korean culture, a name is a destiny. specific meanings like "Wisdom" (Ji) or "Beauty" (Mi),
+                    blending tradition with modern vibes.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🎤</div>
+                <h3 class="feature-title">Idol Aesthetic</h3>
+                <p class="feature-text">
+                    Inspired by icons like Jennie and Jungkook, we curate names that fit the global stage. Whether you
+                    need a soft ballad vibe or a sharp rapper charisma.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🇰🇷</div>
+                <h3 class="feature-title">Real Hangul</h3>
+                <p class="feature-text">
+                    Created by King Sejong, Hangul is science. We bridge the gap, giving you a name that looks beautiful
+                    in Korean script and sounds perfect in English.
+                </p>
+            </div>
+        </div>
+
+        <div class="legal-nav">
+            <div class="legal-pill" onclick="openModal('modalAbout')">About Us</div>
+            <div class="legal-pill" onclick="openModal('modalPrivacy')">Privacy Policy</div>
+            <div class="legal-pill" onclick="openModal('modalTerms')">Terms of Service</div>
+        </div>
+    </section>
+
+    <footer>
+        <p style="text-align: center; padding: 20px; font-size: 0.8rem; opacity: 0.4;">&copy; 2026 My K-Name Generator
+        </p>
+    </footer>
+
+    <!-- MODALS SECTION -->
+    <div id="modalOverlay" class="modal-overlay"></div>
+
+    <!-- 1. ABOUT US MODAL -->
+    <div id="modalAbout" class="k-modal">
+        <button class="close-btn">&times;</button>
+        <div class="modal-header">
+            <span class="badge">WHO WE ARE</span>
+            <h2>The K-Name Lab 🧪</h2>
+        </div>
+        <div class="modal-content">
+            <p><strong>Hi, fellow K-Pop Stans! 👋</strong></p>
+            <p>We built this tool because we know the struggle: you want a Korean name that fits your *aesthetic*, not
+                just a random translation.</p>
+            <p>Our team consists of developers who listen to Aespa on repeat and designers who obsess over album
+                cover art. We crafted this algorithm to match your vibe with real, trendy Korean names used by idols
+                today.</p>
+            <div class="sticker">stan twitter approved ✅</div>
+        </div>
+    </div>
+
+    <!-- 2. PRIVACY MODAL -->
+    <div id="modalPrivacy" class="k-modal">
+        <button class="close-btn">&times;</button>
+        <div class="modal-header">
+            <span class="badge">SECRET DIARY 🔒</span>
+            <h2>Your Secrets are Safe</h2>
+        </div>
+        <div class="modal-content">
+            <p><strong>No Tea Spilled Here. ☕️</strong></p>
+            <p>We take privacy seriously. Here's the deal:</p>
+            <ul style="list-style: none; padding: 0;">
+                <li style="margin-bottom: 10px;">🛡 <strong>100% Client-Side:</strong> Your name and birth month NEVER
+                    leave your phone/laptop. The magic happens right in your browser.</li>
+                <li style="margin-bottom: 10px;">👻 <strong>Ghost Mode:</strong> We don't track you using cookies. We're
+                    too busy watching fancams.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 3. TERMS MODAL -->
+    <div id="modalTerms" class="k-modal">
+        <button class="close-btn">&times;</button>
+        <div class="modal-header">
+            <span class="badge">THE RULES 📜</span>
+            <h2>Fan Chant Guide</h2>
+        </div>
+        <div class="modal-content">
+            <p><strong>Just for Fun! ✨</strong></p>
+            <p>This generator is for entertainment purposes. While we use real names and meanings, please treat the
+                result as a fun "stage name" or "alternate universe" identity.</p>
+            <p>Feel free to share your result on social media! Tag us or use #MyKName if you want (we might see it!).
+            </p>
+        </div>
+    </div>
+
+    <style>
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 998;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .k-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            background: var(--card-bg);
+            border: 2px solid var(--primary);
+            width: 90%;
+            max-width: 450px;
+            padding: 30px;
+            border-radius: 24px;
+            z-index: 999;
+            display: none;
+            opacity: 0;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            text-align: left;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .k-modal.active {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text);
+            cursor: pointer;
+            opacity: 0.5;
+            transition: opacity 0.2s;
+        }
+
+        .close-btn:hover {
+            opacity: 1;
+        }
+
+        .modal-header {
+            margin-bottom: 20px;
+        }
+
+        .badge {
+            background: var(--secondary);
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            display: inline-block;
+        }
+
+        .k-modal h2 {
+            font-size: 1.8rem;
+            font-weight: 900;
+            margin-top: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .modal-content p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .sticker {
+            display: inline-block;
+            transform: rotate(-3deg);
+            background: var(--accent);
+            color: #fff;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            margin-top: 10px;
+            box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        [data-theme="light"] .k-modal {
+            background: #fff;
+            border-color: var(--primary);
+        }
+    </style>
+
+    <script>
+        /**
+         * K-Name Generator Data & Logic
+         * Contains curated names and simple matching algorithm.
+         */
+
+        // 1. Data Source (~60 names)
+        const nameData = {
+            F: [
+                { name: "지수 (Jisoo)", roman: "Jisoo", meaning: "Intellectual and beautiful, like a clear lake." },
+                { name: "제니 (Jennie)", roman: "Jennie", meaning: "God is gracious; a trendy and lovely aura." },
+                { name: "로제 (Rosé)", roman: "Rosé", meaning: "Dew; representing freshness and elegance." },
+                { name: "리사 (Lisa)", roman: "Lisa", meaning: "Bright light; one who brings happiness." },
+                { name: "아이유 (IU)", roman: "IU", meaning: "I and You; connection through music and love." },
+                { name: "민지 (Minji)", roman: "Minji", meaning: "Clever and wise intellect." },
+                { name: "하니 (Hanni)", roman: "Hanni", meaning: "One; unique and special, full of joy." },
+                { name: "미연 (Miyeon)", roman: "Miyeon", meaning: "Beautiful and graceful lotus." },
+                { name: "채원 (Chaewon)", roman: "Chaewon", meaning: "Gathering beauty; origin of elegance." },
+                { name: "사나 (Sana)", roman: "Sana", meaning: "Brilliant and shining personality." },
+                { name: "나연 (Nayeon)", roman: "Nayeon", meaning: "Graceful and elegant flow." },
+                { name: "유나 (Yuna)", roman: "Yuna", meaning: "To allow; kind-hearted and gentle." },
+                { name: "은빈 (Eunbin)", roman: "Eunbin", meaning: "Sparkling silver; precious and bright." },
+                { name: "카리나 (Karina)", roman: "Karina", meaning: "Pure and beloved." },
+                { name: "윈터 (Winter)", roman: "Winter", meaning: "Cool and pure like the winter snow." },
+                { name: "설윤 (Sullyoon)", roman: "Sullyoon", meaning: "Snow; purity and soft beauty." },
+                { name: "보아 (BoA)", roman: "BoA", meaning: "Jewel; precious and talented." },
+                { name: "태연 (Taeyeon)", roman: "Taeyeon", meaning: "Great beauty; calm and composed." },
+                { name: "슬기 (Seulgi)", roman: "Seulgi", meaning: "Wisdom; bright and intelligent." },
+                { name: "예지 (Yeji)", roman: "Yeji", meaning: "Wise and intellectual beauty." },
+                { name: "류진 (Ryujin)", roman: "Ryujin", meaning: "Truth; genuine and strong." },
+                { name: "리아 (Lia)", roman: "Lia", meaning: "Bearer of good news." },
+                { name: "혜인 (Hyein)", roman: "Hyein", meaning: "Grace and benevolence." },
+                { name: "다니엘 (Danielle)", roman: "Danielle", meaning: "God is my judge; honest and pure." },
+                { name: "해린 (Haerin)", roman: "Haerin", meaning: "Clear water; pure and innocent." },
+                { name: "가을 (Gaeul)", roman: "Gaeul", meaning: "Autumn; sentimental and deep." },
+                { name: "이서 (Leeseo)", roman: "Leeseo", meaning: "Benefit; helpful and kind." },
+                { name: "레이 (Rei)", roman: "Rei", meaning: "Beautiful and lovely bell." },
+                { name: "지효 (Jihyo)", roman: "Jihyo", meaning: "Wisdom and filial duty." },
+                { name: "모모 (Momo)", roman: "Momo", meaning: "Peach; sweet and cute." }
+            ],
+            M: [
+                { name: "정국 (Jungkook)", roman: "Jungkook", meaning: "Pillar of the nation; strong and talented." },
+                { name: "뷔 (V)", roman: "V", meaning: "Victory; successful and charismatic." },
+                { name: "지민 (Jimin)", roman: "Jimin", meaning: "Wisdom from heaven; gentle and kind." },
+                { name: "진 (Jin)", roman: "Jin", meaning: "Treasure; precious and handsome." },
+                { name: "슈가 (Suga)", roman: "Suga", meaning: "Sweet and glossy; talented artist." },
+                { name: "RM", roman: "Namjoon", meaning: "Genius from the south; wise leader." },
+                { name: "제이홉 (J-Hope)", roman: "Hoseok", meaning: "Name given by heaven; bringer of hope." },
+                { name: "차은우 (Eunwoo)", roman: "Eunwoo", meaning: "Graceful and outstanding house." },
+                { name: "민규 (Mingyu)", roman: "Mingyu", meaning: "Jade star; bright and precious." },
+                { name: "원우 (Wonwoo)", roman: "Wonwoo", meaning: "Complete help; supportive and kind." },
+                { name: "호시 (Hoshi)", roman: "Hoshi", meaning: "Tiger's gaze; passionate and focused." },
+                { name: "재현 (Jaehyun)", roman: "Jaehyun", meaning: "Respect and wisdom." },
+                { name: "태용 (Taeyong)", roman: "Taeyong", meaning: "Great dragon; powerful and charismatic." },
+                { name: "마크 (Mark)", roman: "Mark", meaning: "Polite and shining." },
+                { name: "해찬 (Haechan)", roman: "Haechan", meaning: "Full sun; bright and energetic." },
+                { name: "카이 (Kai)", roman: "Kai", meaning: "Opener; starting new trends." },
+                { name: "백현 (Baekhyun)", roman: "Baekhyun", meaning: "Wise and virtuous." },
+                { name: "디오 (D.O.)", roman: "Kyungsoo", meaning: "Celebration and longevity." },
+                { name: "찬열 (Chanyeol)", roman: "Chanyeol", meaning: "Bright and fiery fruit." },
+                { name: "세훈 (Sehun)", roman: "Sehun", meaning: "World merit; achieving great things." },
+                { name: "현진 (Hyunjin)", roman: "Hyunjin", meaning: "Wise and precious." },
+                { name: "필릭스 (Felix)", roman: "Yongbok", meaning: "Dragon luck; fortunate and sunny." },
+                { name: "방찬 (Bang Chan)", roman: "Chan", meaning: "Bright shine." },
+                { name: "리노 (Lee Know)", roman: "Minho", meaning: "Bright jade." },
+                { name: "수빈 (Soobin)", roman: "Soobin", meaning: "Outstanding and refined." },
+                { name: "연준 (Yeonjun)", roman: "Yeonjun", meaning: "Talented and handsome." },
+                { name: "범규 (Beomgyu)", roman: "Beomgyu", meaning: "Standard and star." },
+                { name: "태현 (Taehyun)", roman: "Taehyun", meaning: "High and wise." },
+                { name: "휴닝카이 (Huening Kai)", roman: "Kai", meaning: "Victory and triumph." },
+                { name: "지디 (G-Dragon)", roman: "Jiyong", meaning: "Wisdom and dragon." }
+            ]
+        };
+
+        // 2. State & DOM Elements
+        let currentTheme = 'dark';
+        const els = {
+            inputScreen: document.getElementById('inputScreen'),
+            loadingScreen: document.getElementById('loadingScreen'),
+            resultScreen: document.getElementById('resultScreen'),
+            form: document.getElementById('nameForm'),
+            themeToggle: document.getElementById('themeToggle'),
+            // Result fields
+            resName: document.getElementById('resultName'),
+            resRoman: document.getElementById('resultRoman'),
+            resMeaning: document.getElementById('resultMeaning'),
+            // Buttons
+            copyBtn: document.getElementById('copyBtn'),
+            shareBtn: document.getElementById('shareBtn'),
+            retryBtn: document.getElementById('retryBtn')
+        };
+
+        // 3. Logic: Deterministic Hash
+        // Generates a consistent number based on string input
+        function hashCode(str) {
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                let char = str.charCodeAt(i);
+                hash = ((hash << 5) - hash) + char;
+                hash = hash & hash; // Convert to 32bit integer
+            }
+            return Math.abs(hash);
+        }
+
+        function pickName(name, gender, month) {
+            // Combine inputs into a seed string
+            const seed = `${name.toLowerCase().trim()}-${gender}-${month}`;
+            const hash = hashCode(seed);
+
+            // Determine gender list
+            let list = [];
+            if (gender === 'N') {
+                // Combine both lists for Neutral
+                list = [...nameData.F, ...nameData.M];
+            } else {
+                list = nameData[gender];
+            }
+
+            // Pick index based on hash
+            const index = hash % list.length;
+            return list[index];
+        }
+
+        // 4. Event Handlers
+
+        // Theme Toggle
+        els.themeToggle.addEventListener('click', () => {
+            currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            els.themeToggle.textContent = currentTheme === 'dark' ? 'Light Mode' : 'Dark Mode';
+        });
+
+        // Form Submit
+        els.form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nameVal = document.getElementById('nameInput').value;
+            const genderVal = document.getElementById('genderSelect').value;
+            const monthVal = document.getElementById('monthSelect').value;
+
+            if (!nameVal.trim()) return;
+
+            // Trigger flow
+            showLoading(nameVal, genderVal, monthVal);
+        });
+
+        function showLoading(name, gender, month) {
+            // 1. Hide Input
+            els.inputScreen.style.display = 'none';
+            // 2. Show Loading
+            els.loadingScreen.style.display = 'flex';
+
+            // 3. Simulate analysis time (3 seconds)
+            setTimeout(() => {
+                const result = pickName(name, gender, month);
+                showResult(result);
+            }, 3000);
+        }
+
+        function showResult(data) {
+            els.loadingScreen.style.display = 'none';
+            els.resultScreen.style.display = 'block';
+
+            // Populate Data
+            els.resName.textContent = data.name;
+            els.resRoman.textContent = data.roman;
+            els.resMeaning.textContent = `"${data.meaning}"`;
+
+            // Scroll to top safely
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Action Buttons
+        els.copyBtn.addEventListener('click', () => {
+            const textToCopy = `${els.resName.textContent} (${els.resRoman.textContent})`;
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const originalText = els.copyBtn.textContent;
+                els.copyBtn.textContent = "COPIED!";
+                setTimeout(() => els.copyBtn.textContent = originalText, 2000);
+            });
+        });
+
+        els.shareBtn.addEventListener('click', () => {
+            const shareData = {
+                title: 'My K-Name Generator',
+                text: `I just discovered my Korean name: ${els.resName.textContent}! Find yours here.`,
+                url: window.location.href
+            };
+
+            if (navigator.share) {
+                navigator.share(shareData);
+            } else {
+                // Fallback to copy if Web Share API not supported
+                els.copyBtn.click();
+                alert("Link copied to clipboard! (Share API not supported on this browser)");
+            }
+        });
+
+        els.retryBtn.addEventListener('click', () => {
+            els.resultScreen.style.display = 'none';
+            els.inputScreen.style.display = 'block';
+            document.getElementById('nameForm').reset();
+        });
+
+        // 5. Modal Logic
+        const modalOverlay = document.getElementById('modalOverlay');
+        const closeBtns = document.querySelectorAll('.close-btn');
+        const modals = document.querySelectorAll('.k-modal');
+
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modalOverlay.style.display = 'block';
+            modal.style.display = 'block';
+            // Slight delay for transition
+            setTimeout(() => {
+                modalOverlay.style.opacity = '1';
+                modal.classList.add('active');
+            }, 10);
+        }
+
+        function closeModal() {
+            modalOverlay.style.opacity = '0';
+            modals.forEach(m => m.classList.remove('active'));
+
+            setTimeout(() => {
+                modalOverlay.style.display = 'none';
+                modals.forEach(m => m.style.display = 'none');
+            }, 300);
+        }
+
+        // Close on overlay click or X button
+        modalOverlay.addEventListener('click', closeModal);
+        closeBtns.forEach(btn => btn.addEventListener('click', closeModal));
+
+        // Close on ESC key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+    </script>
+</body>
+
+</html>
